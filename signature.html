@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Signature</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f4f4;
+        color: #333;
+      }
+
+      .editor-panel {
+        width: 100%;
+        max-width: 650px;
+        margin: 20px auto 0;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        padding: 18px;
+        box-sizing: border-box;
+      }
+
+      .editor-panel h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+        color: #1a295b;
+      }
+
+      .editor-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .editor-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .editor-field label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #444;
+      }
+
+      .editor-field input {
+        border: 1px solid #ccd1da;
+        border-radius: 6px;
+        padding: 9px 10px;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .editor-field input:focus {
+        border-color: #1a295b;
+        box-shadow: 0 0 0 2px rgba(26, 41, 91, 0.12);
+      }
+
+      .editor-actions {
+        margin-top: 14px;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .download-btn {
+        border: none;
+        background: #1a295b;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .download-btn:hover {
+        background: #14204a;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 650px;
+        margin: 20px auto;
+        background-color: #fff;
+        position: relative;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        border-radius: 8px;
+      }
+
+      /* Diagonal background styling */
+      .header-bg-left {
+        position: absolute;
+        top: -141px;
+        left: -88px;
+        width: 250px;
+        height: 300px;
+        background: linear-gradient(
+          135deg,
+          #1a295b 68%,
+          #c8242a 70%,
+          #c8242a 71%,
+          #fff 71%
+        );
+        z-index: 0;
+      }
+
+      /* Main content area, shifted to avoid background */
+      .content {
+        display: flex;
+        padding: 30px 40px 0px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Profile image circle styling */
+      .profile-container {
+        width: 150px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .circle-img-wrapper {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background-color: #fff;
+        border: 2px solid #ddd;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .circle-img-wrapper-1 {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background-color: #fff;
+        border: 2px solid #ddd;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .circle-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      /* Text information area */
+      .info-container {
+        padding-left: 30px;
+        flex-grow: 1;
+      }
+
+      .name {
+        font-size: 26px;
+        color: #1a295b;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .job-title {
+        font-size: 16px;
+        color: #555;
+        margin: 5px 0 15px 0;
+        font-style: italic;
+      }
+
+      .contact-row {
+        display: flex;
+        align-items: center;
+        font-size: 15px;
+        gap: 10px;
+      }
+
+      .contact {
+        align-items: center;
+      }
+
+      .contact-row svg,
+      .contact-row img {
+        margin-right: 5px;
+      }
+
+      .contact-link {
+        text-decoration: none;
+        color: #333;
+      }
+
+      /* Divider line */
+      .divider {
+        height: 1px;
+        background-color: #ddd;
+        margin: 25px 0 15px 0;
+      }
+
+      /* Website & Social Icons column below profile */
+      .social-column {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 385px; /* Matching profile-container width */
+        /* margin-top: 10px; */
+      }
+
+      .marginb {
+        margin-bottom: 15px;
+      }
+
+      .website-link {
+        color: #333;
+        text-decoration: none;
+        font-size: 14px;
+        /* margin-bottom: 8px; */
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .award-social-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+      }
+      .website-link svg {
+        margin-right: 5px;
+      }
+
+      .social-icons-row {
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        gap: 10px; /* Space between icons */
+        padding-bottom: 20px;
+        margin-top: -10px;
+      }
+
+      .social-icon {
+        width: 18px;
+        height: 18px;
+        fill: #a7a7a7; /* Icon color */
+      }
+
+      /* Awards section below contact row */
+      .awards-container {
+        grid-column: 2 / span 1; /* Place it in the second column */
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .award-item {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .award-img {
+        max-height: 50px;
+        margin-right: 18px;
+      }
+
+      .award-img-large {
+        max-height: 60px;
+        margin-right: 12px;
+      }
+
+      .award-img-double {
+        max-height: 50px;
+        margin-right: 8px;
+      }
+
+      .award-text {
+        font-size: 10px;
+        color: #555;
+        line-height: 1.2;
+        width: 110px;
+      }
+
+      .award-text.bold {
+        font-weight: 600;
+        color: #333;
+      }
+
+      @media (max-width: 700px) {
+        .editor-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="editor-panel" data-exclude="download">
+      <h2>Edit Signature Details</h2>
+      <div class="editor-grid">
+        <div class="editor-field">
+          <label for="editName">Name</label>
+          <input id="editName" type="text" placeholder="Enter your Name" />
+        </div>
+        <div class="editor-field">
+          <label for="editJobTitle">Job Title</label>
+          <input
+            id="editJobTitle"
+            type="text"
+            placeholder="Enter your Designation"
+          />
+        </div>
+        <div class="editor-field">
+          <label for="editEmail">Email</label>
+          <input id="editEmail" type="email" placeholder="Enter your Email" />
+        </div>
+        <div class="editor-field">
+          <label for="editPhone">Mobile</label>
+          <input id="editPhone" type="text" placeholder="Enter your Number" />
+        </div>
+      </div>
+      <div class="editor-actions">
+        <button id="downloadHtmlBtn" class="download-btn" type="button">
+          Download Edited HTML
+        </button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="header-bg-left"></div>
+
+      <div class="content">
+        <div class="profile-container">
+          <div class="circle-img-wrapper">
+            <a
+              href="https://nivesh.com/#utm_source=email+signature&utm_medium=nivesh+logo&utm_campaign=email"
+              target="_blank"
+              class="circle-img-wrapper-1"
+            >
+              <img
+                src="https://drive.google.com/thumbnail?id=1kDB94Kiys3BJTDN5kIj64uA39Y3za9vY&sz=w1000"
+                alt="Nivesh Logo"
+                class="circle-img-wrapper"
+              />
+            </a>
+          </div>
+        </div>
+
+        <div class="info-container">
+          <h1 class="name" id="signatureName">Mukta Singh Chauhan</h1>
+          <p class="job-title" id="signatureJobTitle">
+            Digital Marketing Manager
+          </p>
+          <div class="contact-row">
+            <div class="contact">
+              <img
+                src="https://img.icons8.com/?size=100&id=85059&format=png&color=000000"
+                alt=""
+                height="15px"
+              />
+              <a
+                href="tel:+917291839132"
+                class="contact-link"
+                id="signaturePhoneLink"
+                ><span id="signaturePhoneText">+91 7291839132</span></a
+              >
+            </div>
+
+            <div class="contact">
+              <img
+                src="https://img.icons8.com/?size=100&id=85022&format=png&color=000000"
+                alt=""
+                height="15px"
+              />
+
+              <a
+                href="mailto:mukta.chauhan@nivesh.com"
+                class="contact-link"
+                id="signatureEmailLink"
+                ><span id="signatureEmailText"
+                  >mukta.chauhan@nivesh.com</span
+                ></a
+              >
+            </div>
+          </div>
+          <div class="divider"></div>
+        </div>
+      </div>
+      <div class="award-social-row">
+        <div class="social-column">
+          <a
+            href="https://nivesh.com/#utm_source=email+signature&utm_medium=nivesh+website+url&utm_campaign=email"
+            class="website-link marginb"
+            target="_blank"
+          >
+            <img
+              src="https://img.icons8.com/?size=100&id=3685&format=png&color=000000"
+              alt=""
+              height="15px"
+            />
+            www.nivesh.com
+          </a>
+
+          <div class="social-icons-row">
+            <a
+              href="https://www.linkedin.com/company/nivesh/#utm_source=email+signature&utm_medium=Linkedin+Icon&utm_campaign=emai"
+              target="_blank"
+            >
+              <svg
+                class="social-icon"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+              >
+                <rect x="3" y="9" width="4" height="12" />
+                <circle cx="5" cy="5" r="2" />
+                <path
+                  d="M9 9h4v2c.7-1.2 2-2.2 4-2.2 3 0 4.5 2 4.5 5V21h-4v-6c0-1.5-.6-2.5-2-2.5-1.2 0-2 .8-2.3 1.6-.1.3-.2.7-.2 1.1V21H9V9z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://x.com/niveshapp"
+              class="website-link"
+              target="_blank"
+            >
+              <svg
+                class="social-icon"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/nivesh__official/?hl=en#utm_source=email+signature&utm_medium=+Email+Icon&utm_campaign=email"
+              class="website-link"
+              target="_blank"
+            >
+              <svg
+                class="social-icon"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.facebook.com/niveshapp#utm_source=email+signature&utm_medium=Facebook+Icon&utm_campaign=email"
+              class="website-link"
+              target="_blank"
+            >
+              <svg
+                class="social-icon"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.youtube.com/@Nivesh#utm_source=email+signature&utm_medium=YouTube+Icon&utm_campaign=email"
+              class="website-link"
+              target="_blank"
+            >
+              <svg
+                class="social-icon"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M19.615 3.184c-3.604-.242-11.625-.242-15.23 0-3.897.266-4.385 2.303-4.385 8.816 0 6.513.488 8.55 4.385 8.816 3.604.242 11.625.242 15.23 0 3.897-.266 4.385-2.303 4.385-8.816 0-6.513-.488-8.55-4.385-8.816zm-10.615 12.816v-8l8 4-8 4z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="awards-container">
+          <div class="award-item">
+            <img
+              class="award-img"
+              src="https://drive.google.com/thumbnail?id=1RUJQe9Cd-dsa6g-np998cCNRyr29fumW&sz=w1500"
+              alt="Awards"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script id="signatureEditorScript" data-exclude="download">
+      (function () {
+        const editName = document.getElementById("editName");
+        const editJobTitle = document.getElementById("editJobTitle");
+        const editEmail = document.getElementById("editEmail");
+        const editPhone = document.getElementById("editPhone");
+        const downloadButton = document.getElementById("downloadHtmlBtn");
+
+        const signatureName = document.getElementById("signatureName");
+        const signatureJobTitle = document.getElementById("signatureJobTitle");
+        const signatureEmailText =
+          document.getElementById("signatureEmailText");
+        const signatureEmailLink =
+          document.getElementById("signatureEmailLink");
+        const signaturePhoneText =
+          document.getElementById("signaturePhoneText");
+        const signaturePhoneLink =
+          document.getElementById("signaturePhoneLink");
+
+        function normalizePhone(phone) {
+          return phone.replace(/\s+/g, "").replace(/[^+\d]/g, "");
+        }
+
+        function updateSignature() {
+          const nameValue = editName.value.trim() || "ABC XYZ";
+          const jobTitleValue =
+            editJobTitle.value.trim() || "Manager-Developer-Trainee";
+          const emailValue =
+            editEmail.value.trim() || "abc@nivesh.com";
+          const phoneValue = editPhone.value.trim() || "+91 XXXXXXXXXX";
+
+          signatureName.textContent = nameValue;
+          signatureJobTitle.textContent = jobTitleValue;
+          signatureEmailText.textContent = emailValue;
+          signatureEmailLink.setAttribute("href", "mailto:" + emailValue);
+          signaturePhoneText.textContent = phoneValue;
+          signaturePhoneLink.setAttribute(
+            "href",
+            "tel:" + normalizePhone(phoneValue),
+          );
+        }
+
+        function downloadEditedHtml() {
+          updateSignature();
+
+          const clonedDocument = document.documentElement.cloneNode(true);
+          clonedDocument
+            .querySelectorAll('[data-exclude="download"]')
+            .forEach(function (element) {
+              element.remove();
+            });
+
+          const htmlContent = "<!doctype html>\n" + clonedDocument.outerHTML;
+          const blob = new Blob([htmlContent], {
+            type: "text/html;charset=utf-8",
+          });
+          const fileUrl = URL.createObjectURL(blob);
+
+          const tempLink = document.createElement("a");
+          tempLink.href = fileUrl;
+          tempLink.download = "signature.html";
+          document.body.appendChild(tempLink);
+          tempLink.click();
+          tempLink.remove();
+          URL.revokeObjectURL(fileUrl);
+        }
+
+        [editName, editJobTitle, editEmail, editPhone].forEach(
+          function (input) {
+            input.addEventListener("input", updateSignature);
+          },
+        );
+        downloadButton.addEventListener("click", downloadEditedHtml);
+
+        updateSignature();
+      })();
+    </script>
+  </body>
+</html>
